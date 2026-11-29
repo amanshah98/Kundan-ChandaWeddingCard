@@ -107,9 +107,9 @@ export const MusicPlayer: React.FC = () => {
 
         {/* Hover / Focus Royal Tooltip */}
         {showTooltip && !showDetails && (
-          <div className="mb-2 px-3 py-1.5 rounded-xl bg-maroon-950/90 backdrop-blur-md text-gold-light text-xs font-hindi font-medium border border-gold/50 shadow-lg whitespace-nowrap animate-in fade-in zoom-in-95 duration-150">
-            {trackInfo.tooltipText}
-            <div className="absolute right-4 -bottom-1 w-2 h-2 bg-maroon-950 border-r border-b border-gold/50 rotate-45" />
+          <div className="mb-2 px-3.5 py-1.5 rounded-xl bg-[#35131B] text-[#FFF8E7] text-xs font-hindi font-bold border-2 border-gold shadow-royal whitespace-nowrap animate-in fade-in zoom-in-95 duration-150 relative">
+            <span className="text-gold-light font-bold">✨ {trackInfo.tooltipText}</span>
+            <div className="absolute right-4 -bottom-1 w-2 h-2 bg-[#35131B] border-r-2 border-b-2 border-gold rotate-45" />
           </div>
         )}
 

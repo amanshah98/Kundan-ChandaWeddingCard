@@ -2,12 +2,20 @@ import React, { useState } from 'react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { RoyalDivider } from '../common/RoyalMotifs';
 import { Image, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import kundanPhoto from '../../assets/couple/kundan.jpg';
+import chandaPhoto from '../../assets/couple/chanda.jpg';
 
 export const PhotoGallery: React.FC = () => {
   const { gallery } = weddingConfig;
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
 
   if (!gallery || gallery.length === 0) return null;
+
+  const getPhotoUrl = (url: string) => {
+    if (url.includes('kundan.jpg')) return kundanPhoto;
+    if (url.includes('chanda.jpg')) return chandaPhoto;
+    return url;
+  };
 
   const openLightbox = (index: number) => {
     setActivePhotoIndex(index);
@@ -65,7 +73,7 @@ export const PhotoGallery: React.FC = () => {
               className="group relative h-64 sm:h-72 rounded-2xl overflow-hidden cursor-pointer border-2 border-gold/50 shadow-md hover:shadow-royal transition-all duration-300"
             >
               <img
-                src={photo.url}
+                src={getPhotoUrl(photo.url)}
                 alt={photo.title}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
@@ -125,7 +133,7 @@ export const PhotoGallery: React.FC = () => {
             className="max-w-4xl max-h-[85vh] flex flex-col items-center justify-center text-center"
           >
             <img
-              src={gallery[activePhotoIndex].url}
+              src={getPhotoUrl(gallery[activePhotoIndex].url)}
               alt={gallery[activePhotoIndex].title}
               className="max-w-full max-h-[70vh] rounded-xl object-contain border-2 border-gold shadow-2xl"
             />

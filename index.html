@@ -32,18 +32,12 @@
   </head>
   <body class="bg-ivory-50 text-maroon-900 font-body antialiased selection:bg-gold-light selection:text-maroon-900 overflow-x-hidden">
     <div id="root"></div>
-    <!-- Automatic redirect for GitHub Pages if raw uncompiled source is served from repository root -->
-    <script>
+    <!-- Automatic instant redirect for GitHub Pages when served from repository root -->
+    <script id="gh-pages-root-redirect">
       (function() {
         if (window.location.hostname.endsWith('github.io') && !window.location.pathname.includes('/docs')) {
-          var scripts = document.getElementsByTagName('script');
-          for (var i = 0; i < scripts.length; i++) {
-            if (scripts[i].src && scripts[i].src.indexOf('/src/main.tsx') !== -1) {
-              var cleanPath = window.location.pathname.replace(/\/+$/, '');
-              window.location.replace(cleanPath + '/docs/' + window.location.search + window.location.hash);
-              break;
-            }
-          }
+          var cleanPath = window.location.pathname.replace(/\/+$/, '');
+          window.location.replace(cleanPath + '/docs/' + window.location.search + window.location.hash);
         }
       })();
     </script>
