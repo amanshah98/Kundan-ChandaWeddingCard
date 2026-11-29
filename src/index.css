@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #FFFDF9;
+    color: #35131B;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* Custom royal scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FFF8E7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C5A059;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9A7836;
+  }
+}
+
+@layer utilities {
+  /* Safe area padding for mobile notches & navigation bars */
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+  }
+  .mb-safe {
+    margin-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Royal gold text gradient */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #ECC880 0%, #C5A059 50%, #8C6A28 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-maroon-gradient {
+    background: linear-gradient(135deg, #741B30 0%, #521423 70%, #35131B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Royal border styling */
+  .border-royal-gold {
+    border-color: #C5A059;
+  }
+
+  /* Royal arch clip-path */
+  .royal-arch-top {
+    border-top-left-radius: 50% 30px;
+    border-top-right-radius: 50% 30px;
+  }
+
+  .mughal-arch {
+    clip-path: polygon(
+      0% 100%,
+      0% 25%,
+      25% 10%,
+      50% 0%,
+      75% 10%,
+      100% 25%,
+      100% 100%
+    );
+  }
+}
+
+/* Subtle Indian floral / mandala paper texture pattern */
+.bg-mandala-pattern {
+  background-color: #FFFDF9;
+  background-image: radial-gradient(#C5A059 0.75px, transparent 0.75px), radial-gradient(#C5A059 0.75px, #FFFDF9 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  background-opacity: 0.08;
+}
+
+/* Shimmer effect for golden buttons and ribbons */
+@keyframes gold-shine {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(200%) rotate(45deg); }
+}
+
+.animate-gold-shine {
+  animation: gold-shine 3.5s infinite;
+}
+
+/* Reduced motion preference support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
