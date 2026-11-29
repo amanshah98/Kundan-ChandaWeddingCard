@@ -351,7 +351,7 @@ export const weddingConfig: WeddingConfig = {
   },
 
   sharing: {
-    websiteUrl: "https://kundanwedschanda.com", // Host domain
+    websiteUrl: "https://amanshah98.github.io/Kundan-ChandaWeddingCard/", // Host domain
     ogImage: "./kundan-weds-chanda-share.png",
     whatsappMessage: `💐 शुभ विवाह निमंत्रण 💐
 
