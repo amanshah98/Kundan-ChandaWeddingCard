@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // Exact repository base for GitHub Pages
-  base: '/Kundan-ChandaWeddingCard/',
+  // On Vercel serve at root '/', on GitHub Pages/local use relative './'
+  base: process.env.VERCEL ? '/' : './',
   server: {
     port: 3000,
     open: true,
