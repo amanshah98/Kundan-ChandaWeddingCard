@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { weddingConfig } from '../config/weddingConfig';
 import { MusicConfig } from '../types/wedding';
+import officialWeddingAudio from '../assets/music/wedding-music.mp3';
 
 interface AudioContextType {
   isPlaying: boolean;
@@ -165,7 +166,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     if (!globalAudioElement) {
       const audio = new Audio();
-      audio.src = getAudioUrl();
+      audio.src = officialWeddingAudio || getAudioUrl();
       audio.loop = true;
       audio.preload = 'auto';
       audio.volume = weddingConfig.music.initialVolume;

@@ -200,7 +200,7 @@ export const RoyalInvitationOpening: React.FC<RoyalInvitationOpeningProps> = ({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs text-maroon-800/80 pt-1">
             <span className="inline-flex items-center gap-1.5 font-hindi font-medium">
               <Music className="w-3.5 h-3.5 text-gold-deep" />
-              <span>शुभ शहनाई : उस्ताद बिस्मिल्लाह खाँ (शुभ आगमन)</span>
+              <span>मांगलिक शहनाई एवं बांसुरी संगीत (राग पीलू)</span>
             </span>
             <span className="hidden sm:inline text-gold">•</span>
             <button

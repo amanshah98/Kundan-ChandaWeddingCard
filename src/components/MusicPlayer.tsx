@@ -86,16 +86,22 @@ export const MusicPlayer: React.FC = () => {
               </button>
             </div>
 
-            {/* Apple Music Reference Link */}
-            <div className="mt-3">
-              <button
-                onClick={openAppleMusic}
-                className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-gradient-to-r from-maroon-800 to-maroon text-gold-light hover:text-white text-xs font-semibold border border-gold/50 shadow-sm transition-all active:scale-95"
-              >
-                <span>Listen on Apple Music</span>
-                <ExternalLink className="w-3 h-3 text-gold" />
-              </button>
-            </div>
+            {/* Track Action / Badge */}
+            {trackInfo.appleMusicUrl ? (
+              <div className="mt-3">
+                <button
+                  onClick={openAppleMusic}
+                  className="w-full flex items-center justify-center gap-1.5 py-1.5 px-3 rounded-xl bg-gradient-to-r from-maroon-800 to-maroon text-gold-light hover:text-white text-xs font-semibold border border-gold/50 shadow-sm transition-all active:scale-95"
+                >
+                  <span>Listen on Apple Music</span>
+                  <ExternalLink className="w-3 h-3 text-gold" />
+                </button>
+              </div>
+            ) : (
+              <div className="mt-3 text-center py-1.5 px-2 rounded-xl bg-gold/15 border border-gold/40 text-[11px] font-hindi text-maroon font-semibold">
+                ✨ मांगलिक विवाह शहनाई एवं बांसुरी धुन
+              </div>
+            )}
           </div>
         )}
 

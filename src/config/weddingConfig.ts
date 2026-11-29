@@ -560,12 +560,12 @@ export const weddingConfig: WeddingConfig = {
   },
 
   music: {
-    trackName: "Shubh Aagman (Raga Mishra Mel Ki Malhar)",
-    artist: "Ustad Bismillah Khan",
-    album: "Shaadi Ki Shehnai – Volume 1 & 2",
-    raga: "Raga Mishra Mel Ki Malhar",
-    appleMusicUrl: "https://music.apple.com/in/song/shubh-aagman-raga-mishra-mel-ki-malhar/80201051",
-    audioPath: "music/shubh-aagman.mp3",
+    trackName: "Raga Pilu (Traditional Wedding Melodies)",
+    artist: "Pt. Hariprasad Chaurasia",
+    album: "Ragas 12-15",
+    raga: "Raga Pilu",
+    appleMusicUrl: "",
+    audioPath: "music/wedding-music.mp3",
     initialVolume: 0.35, // 35% volume
     fadeInDuration: 2000, // 2-second smooth fade-in
     tooltipText: "शुभ शहनाई — Wedding Music",
