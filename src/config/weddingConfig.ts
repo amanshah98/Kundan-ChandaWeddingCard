@@ -20,7 +20,7 @@ export const weddingConfig: WeddingConfig = {
       father: "श्री चन्द्रेश्वरी महलदार",
       mother: "श्रीमती दया देवी",
       bio: "Suputra of Smt. Daya Devi & Shri Chandreshwari Mahaldar, stepping into a sacred lifetime of companionship.",
-      image: "/images/couple/kundan.webp",
+      image: "./images/couple/kundan.jpg",
     },
     bride: {
       displayName: "Chanda",
@@ -32,7 +32,7 @@ export const weddingConfig: WeddingConfig = {
       badiMaa: "श्रीमती पिंकी देवी",
       badePapa: "श्री मनोज महलदार",
       bio: "Suputri of Smt. Rekha Devi & Shri Janardan Mahaldar, blessed by Badi Maa Smt. Pinki Devi & Bade Papa Shri Manoj Mahaldar.",
-      image: "/images/couple/chanda.webp",
+      image: "./images/couple/chanda.jpg",
     },
     hashtag: "#KundanWedsChanda",
     monogram: "K & C",
@@ -428,6 +428,24 @@ export const weddingConfig: WeddingConfig = {
   ],
 
   gallery: [
+    {
+      id: "moment-groom",
+      url: "./images/couple/kundan.jpg",
+      title: "Ayushman Kundan Kunj",
+      titleHindi: "आयुष्मान कुन्दन कुंज (वर)",
+      caption: "The handsome groom preparing to lead the royal Baraat.",
+      captionHindi: "शाही बारात के लिए तैयार आयुष्मान कुन्दन कुंज।",
+      category: "couple",
+    },
+    {
+      id: "moment-bride",
+      url: "./images/couple/chanda.jpg",
+      title: "Ayushmati Kumari Chanda",
+      titleHindi: "आयुष्मती कुमारी चंदा (वधू)",
+      caption: "The radiant bride adorned in traditional bridal elegance.",
+      captionHindi: "पारंपरिक परिधान एवं मांगलिक श्रृंगार में सुशोभित वधू कुमारी चंदा।",
+      category: "couple",
+    },
     {
       id: "moment-1",
       url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80",

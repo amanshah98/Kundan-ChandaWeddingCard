@@ -109,9 +109,44 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
           </div>
         </div>
 
-        {/* Royal Monogram Centerpiece */}
-        <div className="my-4 flex justify-center">
-          <RoyalMonogram size={72} />
+        {/* Royal Couple Portraits & Monogram Medallion */}
+        <div className="my-5 flex items-center justify-center gap-3 sm:gap-8">
+          {/* Groom Mini Portrait */}
+          <div className="relative group flex flex-col items-center">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-gold-dark via-gold to-gold-light shadow-royal-gold">
+              <div className="w-full h-full rounded-full overflow-hidden border-2 border-ivory-50 bg-maroon-900">
+                <img
+                  src={couple.groom.image}
+                  alt={couple.groom.fullName}
+                  className="w-full h-full object-cover object-[center_top] group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </div>
+            <span className="mt-1 px-2.5 py-0.5 rounded-full bg-maroon text-gold-light text-[10px] font-bold uppercase tracking-wider border border-gold shadow">
+              {t('वर', 'Groom')}
+            </span>
+          </div>
+
+          {/* Royal Monogram Centerpiece */}
+          <div className="flex flex-col items-center justify-center px-1">
+            <RoyalMonogram size={60} />
+          </div>
+
+          {/* Bride Mini Portrait */}
+          <div className="relative group flex flex-col items-center">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-gold-dark via-gold to-gold-light shadow-royal-gold">
+              <div className="w-full h-full rounded-full overflow-hidden border-2 border-ivory-50 bg-maroon-900">
+                <img
+                  src={couple.bride.image}
+                  alt={couple.bride.fullName}
+                  className="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            </div>
+            <span className="mt-1 px-2.5 py-0.5 rounded-full bg-maroon text-gold-light text-[10px] font-bold uppercase tracking-wider border border-gold shadow">
+              {t('वधू', 'Bride')}
+            </span>
+          </div>
         </div>
 
         {/* Date and Location Badge */}

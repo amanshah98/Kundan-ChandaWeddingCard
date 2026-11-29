@@ -54,7 +54,7 @@ export const CoupleIntroduction: React.FC = () => {
                       // Fallback to elegant royal groom illustration
                       e.currentTarget.src = "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80";
                     }}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-[center_top] group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/60 to-transparent" />
                 </div>
@@ -111,7 +111,7 @@ export const CoupleIntroduction: React.FC = () => {
                       // Fallback to elegant royal bride illustration
                       e.currentTarget.src = "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80";
                     }}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/60 to-transparent" />
                 </div>
