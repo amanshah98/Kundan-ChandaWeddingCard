@@ -4,6 +4,8 @@ import { WeddingCountdown } from './WeddingCountdown';
 import { Calendar, Share2, MapPin, ChevronDown, Sparkles, Clock, Globe } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { useLanguage } from '../../context/LanguageContext';
+import kundanPhoto from '../../assets/couple/kundan.jpg';
+import chandaPhoto from '../../assets/couple/chanda.jpg';
 
 interface WeddingHeroProps {
   onOpenCalendarModal: () => void;
@@ -116,9 +118,10 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
             <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-gold-dark via-gold to-gold-light shadow-royal-gold">
               <div className="w-full h-full rounded-full overflow-hidden border-2 border-ivory-50 bg-maroon-900">
                 <img
-                  src={couple.groom.image}
+                  src={kundanPhoto}
                   alt={couple.groom.fullName}
                   className="w-full h-full object-cover object-[center_top] group-hover:scale-105 transition-transform duration-300"
+                  loading="eager"
                 />
               </div>
             </div>
@@ -137,9 +140,10 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
             <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-gold-dark via-gold to-gold-light shadow-royal-gold">
               <div className="w-full h-full rounded-full overflow-hidden border-2 border-ivory-50 bg-maroon-900">
                 <img
-                  src={couple.bride.image}
+                  src={chandaPhoto}
                   alt={couple.bride.fullName}
                   className="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-300"
+                  loading="eager"
                 />
               </div>
             </div>

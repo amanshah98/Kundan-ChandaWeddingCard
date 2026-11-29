@@ -3,6 +3,8 @@ import { weddingConfig } from '../../config/weddingConfig';
 import { RoyalDivider, FloralCorner } from '../common/RoyalMotifs';
 import { useLanguage } from '../../context/LanguageContext';
 import { Heart } from 'lucide-react';
+import kundanPhoto from '../../assets/couple/kundan.jpg';
+import chandaPhoto from '../../assets/couple/chanda.jpg';
 
 export const CoupleIntroduction: React.FC = () => {
   const { t } = useLanguage();
@@ -45,20 +47,16 @@ export const CoupleIntroduction: React.FC = () => {
 
             <div>
               {/* Portrait Frame */}
-              <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full p-2 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-royal-gold mb-5">
-                <div className="w-full h-full rounded-full overflow-hidden bg-maroon-900 flex items-center justify-center border-4 border-ivory-50 relative">
+              <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-full p-2 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-royal-gold mb-5">
+                <div className="w-full h-full rounded-full overflow-hidden bg-maroon-950 flex items-center justify-center border-4 border-ivory-50 shadow-inner relative">
                   <img
-                    src={couple.groom.image}
+                    src={kundanPhoto}
                     alt={couple.groom.fullName}
-                    onError={(e) => {
-                      // Fallback to elegant royal groom illustration
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80";
-                    }}
                     className="w-full h-full object-cover object-[center_top] group-hover:scale-105 transition-transform duration-500"
+                    loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/60 to-transparent" />
                 </div>
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-maroon text-gold-light text-[10px] font-bold uppercase tracking-widest border border-gold shadow-sm">
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-maroon text-gold-light text-[11px] font-bold uppercase tracking-widest border border-gold shadow-md z-10">
                   {t('वर (Groom)', 'Groom')}
                 </div>
               </div>
@@ -102,20 +100,16 @@ export const CoupleIntroduction: React.FC = () => {
 
             <div>
               {/* Portrait Frame */}
-              <div className="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full p-2 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-royal-gold mb-5">
-                <div className="w-full h-full rounded-full overflow-hidden bg-maroon-900 flex items-center justify-center border-4 border-ivory-50 relative">
+              <div className="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-full p-2 bg-gradient-to-br from-gold-light via-gold to-gold-dark shadow-royal-gold mb-5">
+                <div className="w-full h-full rounded-full overflow-hidden bg-maroon-950 flex items-center justify-center border-4 border-ivory-50 shadow-inner relative">
                   <img
-                    src={couple.bride.image}
+                    src={chandaPhoto}
                     alt={couple.bride.fullName}
-                    onError={(e) => {
-                      // Fallback to elegant royal bride illustration
-                      e.currentTarget.src = "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80";
-                    }}
                     className="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-500"
+                    loading="eager"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/60 to-transparent" />
                 </div>
-                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-maroon text-gold-light text-[10px] font-bold uppercase tracking-widest border border-gold shadow-sm">
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-maroon text-gold-light text-[11px] font-bold uppercase tracking-widest border border-gold shadow-md z-10">
                   {t('वधू (Bride)', 'Bride')}
                 </div>
               </div>
