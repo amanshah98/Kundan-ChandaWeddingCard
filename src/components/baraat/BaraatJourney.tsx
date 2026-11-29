@@ -1,16 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { RoyalDivider } from '../common/RoyalMotifs';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   Car,
   Clock,
   MapPin,
   Phone,
-  MessageCircle,
   Navigation,
   Sparkles,
   Users,
   Compass,
+  Copy,
+  Check,
+  Share2,
 } from 'lucide-react';
 
 interface BaraatJourneyProps {
@@ -18,8 +21,26 @@ interface BaraatJourneyProps {
 }
 
 export const BaraatJourney: React.FC<BaraatJourneyProps> = ({ onNavigateToVenue }) => {
-  const { baraat } = weddingConfig;
-  const coordinator = baraat.coordinator;
+  const { language, t } = useLanguage();
+  const { baraat, family } = weddingConfig;
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyPickup = () => {
+    const text = `कुन्दन निवास (वर गृह) - बारात प्रस्थान स्थल:\n${baraat.pickupAddressHindi}\nगूगल मैप्स: ${baraat.pickupMapUrl}`;
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleSharePickup = () => {
+    const msg = encodeURIComponent(
+      `🚘 *बारात प्रस्थान स्थल (Kundan Niwas)*:\n` +
+      `समय: 6 दिसंबर 2026, शाम 5 बजे\n` +
+      `पता: ${baraat.pickupAddressHindi}\n` +
+      `गूगल मैप्स: ${baraat.pickupMapUrl}`
+    );
+    window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
+  };
 
   return (
     <section id="baraat" className="py-16 sm:py-24 px-4 bg-gradient-to-b from-maroon-900 via-maroon-950 to-maroon-900 text-ivory relative overflow-hidden">
@@ -32,253 +53,227 @@ export const BaraatJourney: React.FC<BaraatJourneyProps> = ({ onNavigateToVenue 
         {/* Section Pill Badge */}
         <div className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-gold-shimmer text-xs font-semibold uppercase tracking-wider mb-2">
           <Car className="w-3.5 h-3.5 text-gold" />
-          <span>Wedding Procession &amp; Travel</span>
+          <span>{t('शाही बारात प्रस्थान', 'The Royal Baraat Procession')}</span>
         </div>
 
         <h2 className="font-heading text-3xl sm:text-5xl font-bold text-gold-light tracking-tight">
-          {baraat.title}
+          {language === 'hi' ? baraat.titleHindi : baraat.title}
         </h2>
 
         <p className="font-hindi text-gold text-lg sm:text-2xl font-semibold mt-1">
-          {baraat.titleHindi}
+          {t('कुन्दन निवास (बनमनखी) ➜ वधू निवास (बेलौरी, पूर्णियाँ)', "Groom's Home (Banmankhi) ➜ Bride's Home (Belauri)")}
         </p>
 
         <RoyalDivider variant="ornate" color="#FFE8A3" className="my-3 text-gold" />
 
         <p className="font-body text-ivory/80 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-          Join Kundan in his joyous royal Baraat procession to the wedding hall with wedding music, celebrations and floral fanfare.
+          {t(
+            'पारंपरिक ढोल-शहनाई, आतिशबाजी और फूलों से सजी गाड़ियों के काफिले के साथ शुभ विवाह हेतु प्रस्थान।',
+            'Travel with Kundan in his joyous royal Baraat procession to the bride’s residence in Belauri with wedding music, cars and celebrations.'
+          )}
         </p>
 
-        {/* Procession Illustration Graphic */}
-        <div className="my-8 max-w-3xl mx-auto p-4 sm:p-6 rounded-2xl bg-maroon-800/60 border border-gold/40 backdrop-blur-sm shadow-royal">
-          <div className="flex items-center justify-center gap-4 text-gold mb-3">
+        {/* Procession Illustration Graphic Container */}
+        <div className="my-8 max-w-4xl mx-auto p-4 sm:p-7 rounded-3xl bg-maroon-800/60 border border-gold/40 backdrop-blur-sm shadow-royal">
+          <div className="flex items-center justify-center gap-3 text-gold mb-4">
             <Sparkles className="w-5 h-5 text-gold animate-pulse" />
-            <span className="font-heading text-lg sm:text-xl font-bold text-gold-shimmer tracking-wider uppercase">
-              Car Convoy Arranged for All Baraatis
+            <span className="font-heading text-base sm:text-xl font-bold text-gold-shimmer tracking-wider uppercase">
+              {t('सभी बारातियों के लिए कार की व्यवस्था', 'Reserved Car Convoy Arranged for All Baraatis')}
             </span>
             <Sparkles className="w-5 h-5 text-gold animate-pulse" />
           </div>
 
-          {/* Visual Journey Timeline Diagram: Kundan's Home -> Car Transport -> Wedding Hall */}
+          {/* Animated Journey Timeline: Kundan's Home -> Car Transport -> Bride's Home */}
           <div className="relative my-6 px-2 sm:px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-              {/* Step 1: Assembly at Kundan's Home */}
-              <div className="flex flex-col items-center p-4 rounded-xl bg-maroon-900/80 border border-gold/40 text-center shadow-md">
+              {/* Step 1: Assembly at Kundan's Home, Banmankhi */}
+              <div className="flex flex-col items-center p-4 rounded-2xl bg-maroon-900/80 border border-gold/40 text-center shadow-md">
                 <div className="w-12 h-12 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold mb-2 shadow-inner">
                   <MapPin className="w-6 h-6 text-gold-light" />
                 </div>
-                <span className="text-[11px] uppercase tracking-wider text-gold-shimmer font-semibold">
-                  Origin / Assembly
+                <span className="text-[10px] uppercase tracking-wider text-gold-shimmer font-semibold">
+                  {t('प्रस्थान स्थल / एकत्रीकरण', 'Boarding Point / Assembly')}
                 </span>
                 <h4 className="font-heading text-lg font-bold text-white mt-0.5">
-                  {baraat.pickupLocation}
+                  {language === 'hi' ? baraat.pickupLocationHindi : baraat.pickupLocation}
                 </h4>
-                <p className="text-xs text-ivory/70 mt-1">
-                  {baraat.pickupAddress || 'Address will be updated soon'}
+                <p className="text-xs text-ivory/80 mt-1">
+                  {language === 'hi' ? baraat.pickupAddressHindi : baraat.pickupAddress}
                 </p>
-                <button
-                  onClick={() => onNavigateToVenue('venue-kundan-home')}
-                  className="mt-3 text-xs text-gold underline hover:text-gold-light transition-colors"
+                <div className="mt-2 text-xs font-semibold text-amber-300">
+                  {t('रिपोर्टिंग समय: शाम 05:00 बजे', 'Reporting Time: 5:00 PM')}
+                </div>
+                <a
+                  href={baraat.pickupMapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 text-xs text-gold underline hover:text-gold-light transition-colors font-medium"
                 >
-                  View Assembly Location ➜
-                </button>
+                  {t('गूगल मैप्स पर देखें ➜', 'View Assembly Location ➜')}
+                </a>
               </div>
 
-              {/* Step 2: Car Transportation Middle Connector */}
-              <div className="flex flex-col items-center justify-center py-2 text-center">
+              {/* Step 2: Animated Car Convoy */}
+              <div className="flex flex-col items-center justify-center py-4 text-center">
                 <div className="hidden md:flex items-center w-full justify-center">
                   <div className="h-[2px] flex-1 bg-gradient-to-r from-gold/30 to-gold" />
-                  <div className="px-3 py-2 rounded-full bg-gold text-maroon-950 font-bold flex items-center gap-1.5 shadow-glow">
-                    <Car className="w-5 h-5 animate-pulse" />
-                    <span className="text-xs uppercase tracking-wider">Car Convoy</span>
+                  <div className="px-4 py-2.5 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-maroon-950 font-bold flex items-center gap-2 shadow-glow animate-pulse">
+                    <Car className="w-5 h-5 text-maroon-950" />
+                    <span className="text-xs uppercase tracking-wider font-heading">{t('सजी हुई कारें', 'Car Convoy')}</span>
                   </div>
                   <div className="h-[2px] flex-1 bg-gradient-to-l from-gold/30 to-gold" />
                 </div>
 
                 <div className="md:hidden flex items-center gap-2 text-gold py-1">
                   <span className="h-4 w-[2px] bg-gold" />
-                  <Car className="w-5 h-5 animate-pulse" />
-                  <span className="text-xs font-semibold">Car Transportation</span>
+                  <Car className="w-5 h-5 animate-pulse text-gold" />
+                  <span className="text-xs font-semibold">{t('कार यात्रा', 'Car Journey')}</span>
                   <span className="h-4 w-[2px] bg-gold" />
                 </div>
 
-                <p className="text-[11px] text-ivory/80 mt-2">
-                  Sunday, 6 December 2026
+                <p className="text-xs text-ivory font-semibold mt-2">
+                  {t('रविवार, 06 दिसंबर 2026', 'Sunday, 6 December 2026')}
                 </p>
-                <span className="text-[10px] text-gold-light/90 italic">
-                  Arranged for all Baraat guests
+                <span className="text-[11px] text-gold-light/90 italic">
+                  {t('रवाना होने का समय: शीघ्र सूचित होगा', 'Departure time: To be confirmed')}
                 </span>
               </div>
 
-              {/* Step 3: Destination Wedding Hall, Purnea */}
-              <div className="flex flex-col items-center p-4 rounded-xl bg-maroon-900/80 border border-gold/40 text-center shadow-md">
+              {/* Step 3: Destination Bride's Home, Belauri */}
+              <div className="flex flex-col items-center p-4 rounded-2xl bg-maroon-900/80 border border-gold/40 text-center shadow-md">
                 <div className="w-12 h-12 rounded-full bg-gold/20 border-2 border-gold flex items-center justify-center text-gold mb-2 shadow-inner">
                   <Compass className="w-6 h-6 text-gold-light" />
                 </div>
-                <span className="text-[11px] uppercase tracking-wider text-gold-shimmer font-semibold">
-                  Destination / Vivah
+                <span className="text-[10px] uppercase tracking-wider text-gold-shimmer font-semibold">
+                  {t('गंतव्य / विवाह स्थल', 'Destination / Ceremony')}
                 </span>
                 <h4 className="font-heading text-lg font-bold text-white mt-0.5">
-                  {baraat.destination}
+                  {language === 'hi' ? baraat.destinationHindi : baraat.destination}
                 </h4>
-                <p className="text-xs text-ivory/70 mt-1">
-                  {baraat.destinationAddress || 'Purnea, Bihar (Address to be updated)'}
+                <p className="text-xs text-ivory/80 mt-1">
+                  {language === 'hi' ? baraat.destinationAddressHindi : baraat.destinationAddress}
                 </p>
+                <div className="mt-2 text-xs font-semibold text-amber-300">
+                  {t('शुभ विवाह: रात्रि 08:00 बजे', 'Wedding Ceremony: 8:00 PM')}
+                </div>
                 <button
-                  onClick={() => onNavigateToVenue('venue-wedding-hall')}
-                  className="mt-3 text-xs text-gold underline hover:text-gold-light transition-colors"
+                  onClick={() => onNavigateToVenue('venue-chanda-home')}
+                  className="mt-3 text-xs text-gold underline hover:text-gold-light transition-colors font-medium"
                 >
-                  View Wedding Hall ➜
+                  {t('वधू निवास का विवरण ➜', "View Bride's Residence ➜")}
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Important Guest Message in English & Hindi */}
-          <div className="mt-6 p-4 sm:p-5 rounded-xl bg-gradient-to-r from-gold/15 via-gold/25 to-gold/15 border border-gold/60 text-left">
-            <div className="flex items-start gap-3">
+          {/* Prominent Official Guest Announcement */}
+          <div className="mt-6 p-4 sm:p-6 rounded-2xl bg-gradient-to-r from-gold/15 via-gold/25 to-gold/15 border border-gold/60 text-left">
+            <div className="flex items-start gap-3.5">
               <Users className="w-6 h-6 text-gold flex-shrink-0 mt-0.5" />
               <div className="space-y-2">
                 <h5 className="font-heading text-base sm:text-lg font-bold text-gold-shimmer">
-                  Important Information for All Baraatis
+                  {t('समस्त बारातियों के लिए आवश्यक सूचना', 'Important Announcement for All Baraatis')}
                 </h5>
-                <p className="font-body text-xs sm:text-sm text-ivory leading-relaxed">
-                  “{baraat.descriptionEn}”
-                </p>
-                <p className="font-hindi text-xs sm:text-sm text-gold-light font-medium leading-relaxed pt-1 border-t border-gold/20">
+                <p className="font-hindi text-sm sm:text-base text-gold-light leading-relaxed font-medium">
                   “{baraat.descriptionHi}”
                 </p>
+                <p className="font-body text-xs sm:text-sm text-ivory/90 leading-relaxed pt-2 border-t border-gold/25 italic">
+                  “{baraat.descriptionEn}”
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Timings and Schedule Badges */}
+          {/* Timings Badges */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 text-left">
-            <div className="p-3 rounded-lg bg-maroon-900/60 border border-gold/30 flex items-center gap-3">
+            <div className="p-3.5 rounded-xl bg-maroon-900/70 border border-gold/30 flex items-center gap-3">
               <Clock className="w-5 h-5 text-gold flex-shrink-0" />
               <div>
                 <span className="block text-[10px] uppercase tracking-wider text-gold/80 font-semibold">
-                  Assembly &amp; Reporting Time
+                  {t('एकत्रीकरण समय (Reporting Time)', 'Reporting Time')}
                 </span>
                 <span className="font-heading text-sm sm:text-base font-bold text-white">
-                  {baraat.reportingTime || 'Details will be updated soon'}
+                  {t('शाम 05:00 बजे', '5:00 PM')}
                 </span>
               </div>
             </div>
 
-            <div className="p-3 rounded-lg bg-maroon-900/60 border border-gold/30 flex items-center gap-3">
+            <div className="p-3.5 rounded-xl bg-maroon-900/70 border border-gold/30 flex items-center gap-3">
               <Clock className="w-5 h-5 text-gold flex-shrink-0" />
               <div>
                 <span className="block text-[10px] uppercase tracking-wider text-gold/80 font-semibold">
-                  Baraat Departure Time
+                  {t('बारात रवानगी (Departure Time)', 'Departure Time')}
                 </span>
                 <span className="font-heading text-sm sm:text-base font-bold text-white">
-                  {baraat.departureTime || 'Details will be updated soon'}
+                  {t('समय शीघ्र सूचित किया जाएगा', 'To be confirmed')}
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Transportation Coordinator Contact Card */}
-          <div className="mt-6 p-4 rounded-xl bg-maroon-950/70 border border-gold/40 text-left">
+          {/* Action Buttons: Pickup Directions, Copy Address, Share Location */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={baraat.pickupMapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold via-gold-light to-gold text-maroon-950 font-bold text-xs shadow-md hover:shadow-glow transition-all active:scale-95"
+            >
+              <Navigation className="w-4 h-4 text-maroon-950" />
+              <span>{t('प्रस्थान स्थल का मैप खोलें', 'Get Pickup Directions')}</span>
+            </a>
+
+            <button
+              onClick={handleCopyPickup}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-gold/50 text-xs font-semibold transition-all active:scale-95"
+            >
+              {copied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-300">{t('कॉपी हुआ!', 'Copied!')}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-gold" />
+                  <span>{t('प्रस्थान पता कॉपी करें', 'Copy Pickup Address')}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              onClick={handleSharePickup}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white border border-emerald-400/50 text-xs font-semibold transition-all active:scale-95"
+            >
+              <Share2 className="w-3.5 h-3.5 text-emerald-300" />
+              <span>{t('बारात लोकेशन शेयर करें', 'Share Pickup Location')}</span>
+            </button>
+          </div>
+
+          {/* Contact Assistance for Baraatis */}
+          <div className="mt-6 p-4 rounded-2xl bg-maroon-950/80 border border-gold/40 text-left">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <span className="text-[10px] uppercase tracking-wider text-gold font-semibold block">
-                  Transportation Coordinator
+                  {t('बारात एवं यात्रा सहायता', 'Baraat & Travel Assistance')}
                 </span>
-                <p className="font-heading text-base font-bold text-white">
-                  {coordinator.name || 'Transportation Helpdesk'}
-                </p>
-                <p className="text-xs text-ivory/70">
-                  {coordinator.phone
-                    ? `Contact: ${coordinator.phone}`
-                    : 'Coordinator contact number will be updated soon'}
+                <p className="font-heading text-sm sm:text-base font-bold text-white">
+                  {t('किसी भी मार्गदर्शन हेतु परिवार से संपर्क करें', 'Feel free to contact the host family for travel assistance')}
                 </p>
               </div>
 
-              {/* Call and WhatsApp Action Buttons */}
               <div className="flex items-center gap-2 flex-wrap">
-                {coordinator.phone ? (
+                {family.contacts.map((c, i) => (
                   <a
-                    href={`tel:${coordinator.phone.replace(/\s+/g, '')}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold hover:bg-gold-light text-maroon-950 text-xs font-bold transition-all shadow-sm"
+                    key={i}
+                    href={`tel:${c.phone}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gold hover:bg-gold-light text-maroon-950 text-xs font-bold transition-all"
                   >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>Call Coordinator</span>
+                    <Phone className="w-3 h-3" />
+                    <span>{c.displayPhone}</span>
                   </a>
-                ) : (
-                  <button
-                    disabled
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-maroon-800 text-ivory/40 text-xs font-medium cursor-not-allowed border border-gold/20"
-                    title="Number will be updated soon"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>Call Coordinator (Soon)</span>
-                  </button>
-                )}
-
-                {coordinator.whatsapp ? (
-                  <a
-                    href={`https://wa.me/${coordinator.whatsapp.replace(/[^0-9]/g, '')}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-sm"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>WhatsApp</span>
-                  </a>
-                ) : (
-                  <button
-                    disabled
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-maroon-800 text-ivory/40 text-xs font-medium cursor-not-allowed border border-gold/20"
-                    title="WhatsApp will be updated soon"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5" />
-                    <span>WhatsApp (Soon)</span>
-                  </button>
-                )}
+                ))}
               </div>
             </div>
-          </div>
-
-          {/* Quick Route and Navigation Buttons */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              onClick={() => onNavigateToVenue('venue-kundan-home')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold-light border border-gold/50 text-xs font-semibold transition-all"
-            >
-              <Navigation className="w-3.5 h-3.5 text-gold" />
-              <span>Open Pickup Location</span>
-            </button>
-
-            <button
-              onClick={() => onNavigateToVenue('venue-wedding-hall')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold/20 hover:bg-gold/30 text-gold-light border border-gold/50 text-xs font-semibold transition-all"
-            >
-              <Navigation className="w-3.5 h-3.5 text-gold" />
-              <span>Open Wedding Hall Location</span>
-            </button>
-
-            {baraat.routeMapUrl ? (
-              <a
-                href={baraat.routeMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-gold via-gold-light to-gold text-maroon-950 font-bold text-xs shadow-md hover:shadow-glow transition-all"
-              >
-                <Compass className="w-3.5 h-3.5 text-maroon-900" />
-                <span>View Complete Driving Route</span>
-              </a>
-            ) : (
-              <button
-                disabled
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-maroon-800/80 text-ivory/50 border border-gold/20 text-xs font-medium cursor-not-allowed"
-                title="Driving route map will be updated soon"
-              >
-                <Compass className="w-3.5 h-3.5" />
-                <span>View Complete Route (Updating Soon)</span>
-              </button>
-            )}
           </div>
         </div>
       </div>

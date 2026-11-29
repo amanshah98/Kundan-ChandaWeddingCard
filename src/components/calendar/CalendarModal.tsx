@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { WeddingEvent } from '../../types/wedding';
 import { generateGoogleCalendarUrl, downloadIcsFile } from '../../utils/calendar';
+import { useLanguage } from '../../context/LanguageContext';
 import { X, Calendar, Download, ExternalLink } from 'lucide-react';
 
 interface CalendarModalProps {
@@ -15,6 +16,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
   onClose,
   initialEvent = null,
 }) => {
+  const { language, t } = useLanguage();
   const [selectedEventId, setSelectedEventId] = useState<string>(
     initialEvent ? initialEvent.id : 'all'
   );
@@ -62,10 +64,13 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
           </div>
           <div>
             <h3 className="font-heading text-xl sm:text-2xl font-bold text-maroon">
-              Add to Calendar
+              {t('कैलेंडर में जोड़ें', 'Add to Calendar')}
             </h3>
             <p className="text-xs text-maroon-800/80">
-              Save the dates so you never miss a moment of celebration.
+              {t(
+                'कार्यक्रम को अपने कैलेंडर में सेव करें ताकि कोई रस्म छूट न जाए।',
+                'Save the dates so you never miss a moment of celebration.'
+              )}
             </p>
           </div>
         </div>
@@ -73,7 +78,7 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         {/* Event Selection Tabs */}
         <div className="my-4">
           <label className="text-xs uppercase tracking-wider text-maroon-900 font-bold block mb-2">
-            Select Event:
+            {t('कार्यक्रम चुनें :', 'Select Event:')}
           </label>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button
@@ -84,10 +89,10 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                   : 'bg-white text-maroon-900 border-gold/40 hover:bg-gold/10'
               }`}
             >
-              All Events (3 Days)
+              {t('सभी कार्यक्रम (3 दिन)', 'All Events (3 Days)')}
             </button>
 
-            {weddingConfig.events.map((event) => (
+            {weddingConfig.events.slice(0, 7).map((event) => (
               <button
                 key={event.id}
                 onClick={() => setSelectedEventId(event.id)}
@@ -96,9 +101,9 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
                     ? 'bg-maroon text-white border-maroon shadow-sm'
                     : 'bg-white text-maroon-900 border-gold/40 hover:bg-gold/10'
                 }`}
-                title={event.title}
+                title={language === 'hi' ? event.titleHindi : event.title}
               >
-                {event.title.split(' ')[0]}
+                {language === 'hi' ? event.titleHindi.split(' ')[0] : event.title.split(' ')[0]}
               </button>
             ))}
           </div>
@@ -107,15 +112,17 @@ export const CalendarModal: React.FC<CalendarModalProps> = ({
         {/* Summary of what will be added */}
         <div className="p-3.5 rounded-2xl bg-gold/10 border border-gold/30 my-4 text-xs space-y-1">
           <span className="font-bold text-maroon block font-heading text-sm">
-            {currentEvent ? currentEvent.title : 'All Wedding Festivities'}
+            {currentEvent
+              ? (language === 'hi' ? currentEvent.titleHindi : currentEvent.title)
+              : t('संपूर्ण विवाह समारोह (5 - 7 दिसंबर 2026)', 'All Wedding Festivities (5 - 7 Dec 2026)')}
           </span>
           <p className="text-maroon-900/80">
             {currentEvent
-              ? `${currentEvent.date} • ${currentEvent.venueName}`
-              : '5 Dec – 7 Dec 2026 • Purnea, Bihar (Haldi, Vivah, Bahu Bhoj)'}
+              ? `${language === 'hi' ? currentEvent.dateHindi : currentEvent.date} • ${language === 'hi' ? currentEvent.venueNameHindi : currentEvent.venueName}`
+              : '5 Dec – 7 Dec 2026 • Banmankhi & Belauri, Purnea, Bihar'}
           </p>
           <span className="text-[11px] text-maroon-700 italic block">
-            Timezone: Indian Standard Time (Asia/Kolkata)
+            {t('समय क्षेत्र: भारतीय मानक समय (Asia/Kolkata)', 'Timezone: Indian Standard Time (Asia/Kolkata)')}
           </span>
         </div>
 

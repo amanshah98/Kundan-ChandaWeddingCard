@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import QRCode from 'qrcode';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   X,
   Share2,
@@ -17,25 +18,28 @@ interface WhatsAppShareModalProps {
 }
 
 export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, onClose }) => {
+  const { language, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Get current website URL or configured URL
   const currentUrl =
     typeof window !== 'undefined' && window.location.href.startsWith('http')
       ? window.location.href
       : weddingConfig.sharing.websiteUrl;
 
-  const rawMessage = weddingConfig.sharing.whatsappMessage.replace('{URL}', currentUrl);
+  const rawMessage = (
+    language === 'hi'
+      ? weddingConfig.sharing.whatsappMessageHi
+      : weddingConfig.sharing.whatsappMessageEn
+  ).replace('{URL}', currentUrl);
 
-  // Generate QR Code onto canvas
   useEffect(() => {
     if (isOpen && canvasRef.current) {
       QRCode.toCanvas(
         canvasRef.current,
         currentUrl,
         {
-          width: 200,
+          width: 220,
           margin: 2,
           color: {
             dark: '#741B30', // Royal Maroon
@@ -53,7 +57,7 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'Kundan & Chanda Wedding Invitation',
+          title: 'कुन्दन कुंज संग चंदा — शुभ विवाह निमंत्रण',
           text: rawMessage,
           url: currentUrl,
         });
@@ -118,10 +122,13 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
           </div>
           <div>
             <h3 className="font-heading text-xl sm:text-2xl font-bold text-maroon">
-              Share Wedding Invitation
+              {t('शुभ विवाह निमंत्रण साझा करें', 'Share Wedding Invitation')}
             </h3>
             <p className="text-xs text-maroon-800/80">
-              Share joy and blessings with family, friends and wedding guests.
+              {t(
+                'व्हाट्सएप पर परिवार एवं मित्रों के साथ निमंत्रण शेयर करें।',
+                'Share joy and blessings with family, relatives and wedding guests.'
+              )}
             </p>
           </div>
         </div>
@@ -134,7 +141,7 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
             className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-semibold text-sm shadow-md transition-all active:scale-95"
           >
             <MessageCircle className="w-5 h-5" />
-            <span>Share directly on WhatsApp</span>
+            <span>{t('सीधे व्हाट्सएप पर भेजें', 'Share directly on WhatsApp')}</span>
           </button>
 
           {/* Native System Share if available */}
@@ -144,15 +151,15 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-maroon text-ivory hover:bg-maroon-800 font-semibold text-xs sm:text-sm shadow-sm transition-all"
             >
               <Share2 className="w-4 h-4 text-gold-light" />
-              <span>Share via Mobile Apps (Instagram, Messages, etc.)</span>
+              <span>{t('अन्य ऐप्स के माध्यम से साझा करें', 'Share via Mobile Apps (Instagram, Messages, etc.)')}</span>
             </button>
           )}
         </div>
 
         {/* Link Copy Bar */}
-        <div className="my-4 p-3 rounded-2xl bg-white border border-gold/40 space-y-2">
+        <div className="my-4 p-3.5 rounded-2xl bg-white border border-gold/40 space-y-2">
           <div className="flex items-center justify-between text-xs text-maroon-800">
-            <span className="font-semibold">Website Invitation Link:</span>
+            <span className="font-semibold">{t('वेबसाइट लिंक :', 'Website Link:')}</span>
             <button
               onClick={handleCopyLink}
               className="text-xs text-maroon font-bold underline hover:text-gold-dark flex items-center gap-1"
@@ -160,12 +167,12 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
               {copied ? (
                 <>
                   <Check className="w-3 h-3 text-emerald-600" />
-                  <span className="text-emerald-700">Copied Link!</span>
+                  <span className="text-emerald-700">{t('लिंक कॉपी हुआ!', 'Copied Link!')}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3 h-3" />
-                  <span>Copy Link</span>
+                  <span>{t('लिंक कॉपी करें', 'Copy Link')}</span>
                 </>
               )}
             </button>
@@ -179,15 +186,18 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
         <div className="my-5 p-4 rounded-2xl bg-gold/10 border border-gold/30 text-center flex flex-col items-center justify-center">
           <div className="flex items-center gap-1.5 text-maroon font-heading font-bold text-sm mb-2">
             <QrCode className="w-4 h-4 text-gold-deep" />
-            <span>Scan or Download Invitation QR Code</span>
+            <span>{t('निमंत्रण QR कोड स्कैन अथवा डाउनलोड करें', 'Scan or Download Invitation QR Code')}</span>
           </div>
 
-          <div className="p-2 rounded-xl bg-white border-2 border-gold shadow-md inline-block">
-            <canvas ref={canvasRef} className="w-40 h-40" />
+          <div className="p-2.5 rounded-xl bg-white border-2 border-gold shadow-md inline-block">
+            <canvas ref={canvasRef} className="w-44 h-44" />
           </div>
 
           <p className="text-[11px] text-maroon-800/80 mt-2 font-body max-w-xs">
-            Guests can scan this QR code with their mobile phone camera to open the invitation immediately.
+            {t(
+              'अतिथि अपने मोबाइल कैमरे से इस QR कोड को स्कैन करके सीधे निमंत्रण देख सकते हैं।',
+              'Guests can scan this QR code with their mobile phone camera to open the invitation immediately.'
+            )}
           </p>
 
           <button
@@ -195,18 +205,18 @@ export const WhatsAppShareModal: React.FC<WhatsAppShareModalProps> = ({ isOpen, 
             className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-maroon hover:bg-maroon-800 text-ivory text-xs font-semibold shadow-xs transition-all active:scale-95"
           >
             <Download className="w-3.5 h-3.5 text-gold-light" />
-            <span>Download QR Code Image</span>
+            <span>{t('QR कोड इमेज डाउनलोड करें', 'Download QR Code Image')}</span>
           </button>
         </div>
 
         {/* Copy Formatted WhatsApp Message Text */}
         <div className="pt-2 border-t border-gold/30 flex justify-between items-center text-xs">
-          <span className="text-maroon-800/70">Want to paste the invitation text?</span>
+          <span className="text-maroon-800/70">{t('निमंत्रण संदेश कॉपी करना चाहते हैं?', 'Want to copy the invitation text?')}</span>
           <button
             onClick={handleCopyMessage}
             className="px-3 py-1.5 rounded-lg bg-white border border-gold/50 text-maroon font-medium hover:bg-gold/10 transition-colors"
           >
-            Copy Full Message
+            {t('संपूर्ण संदेश कॉपी करें', 'Copy Full Message')}
           </button>
         </div>
       </div>

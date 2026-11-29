@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { LanguageProvider } from './context/LanguageContext';
 import { RoyalInvitationOpening } from './components/opening/RoyalInvitationOpening';
 import { DesktopNavigation } from './components/navigation/DesktopNavigation';
 import { MobileBottomNavigation } from './components/navigation/MobileBottomNavigation';
@@ -7,6 +8,8 @@ import { InvitationMessage } from './components/invitation/InvitationMessage';
 import { EventSchedule } from './components/events/EventSchedule';
 import { BaraatJourney } from './components/baraat/BaraatJourney';
 import { GoogleMapsSection } from './components/venue/GoogleMapsSection';
+import { CoupleIntroduction } from './components/couple/CoupleIntroduction';
+import { OriginalCardViewer } from './components/invitation/OriginalCardViewer';
 import { DressCodeSection } from './components/dresscode/DressCodeSection';
 import { PhotoGallery } from './components/gallery/PhotoGallery';
 import { FamilyContact } from './components/family/FamilyContact';
@@ -16,7 +19,7 @@ import { CalendarModal } from './components/calendar/CalendarModal';
 import { WhatsAppShareModal } from './components/sharing/WhatsAppShareModal';
 import { WeddingEvent } from './types/wedding';
 
-export function App() {
+function WeddingAppContent() {
   const [isOpened, setIsOpened] = useState(false);
   const [musicTrigger, setMusicTrigger] = useState(false);
   const [activeSection, setActiveSection] = useState('invitation');
@@ -35,20 +38,31 @@ export function App() {
     }
   };
 
-  // Open calendar modal for specific event
+  // Open calendar modal for specific event or all
   const handleAddToCalendar = (event?: WeddingEvent) => {
     setSelectedCalendarEvent(event || null);
     setCalendarModalOpen(true);
   };
 
-  // Open specific venue on map section
+  // Open venue section
   const handleOpenVenueLocation = () => {
     handleNavigate('venue');
   };
 
   // IntersectionObserver to update active navigation item as user scrolls
   useEffect(() => {
-    const sectionIds = ['invitation', 'events', 'baraat', 'venue', 'dress-code', 'gallery', 'family'];
+    const sectionIds = [
+      'invitation',
+      'invitation-card',
+      'events',
+      'baraat',
+      'venue',
+      'couple',
+      'card-viewer',
+      'dress-code',
+      'gallery',
+      'family',
+    ];
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 200;
       for (const id of sectionIds) {
@@ -70,7 +84,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-ivory-50 text-maroon-900 selection:bg-gold-light selection:text-maroon-900 flex flex-col justify-between">
-      {/* 1. Royal Envelope / Doors Opening Animation */}
+      {/* 1. Royal Envelope Opening Animation */}
       {!isOpened && (
         <RoyalInvitationOpening
           onOpen={() => setIsOpened(true)}
@@ -94,27 +108,33 @@ export function App() {
 
       {/* 4. Main Content Sections */}
       <main className="flex-1 pb-safe md:pb-0">
-        {/* Hero Section */}
+        {/* Cinematic Hero Section */}
         <WeddingHero
           onOpenCalendarModal={() => handleAddToCalendar()}
           onOpenShareModal={() => setShareModalOpen(true)}
           onNavigateToSection={handleNavigate}
         />
 
-        {/* Traditional Royal Invitation Card Message */}
+        {/* Traditional Royal Sanskrit Shloka & Invitation Card */}
         <InvitationMessage />
 
-        {/* Celebration Schedule & 3 Distinct Event Cards */}
+        {/* 7-Event Chronological Celebration Schedule */}
         <EventSchedule
           onAddToCalendar={handleAddToCalendar}
           onOpenLocation={handleOpenVenueLocation}
         />
 
-        {/* Dedicated Baraat Procession & Car Transportation Section */}
+        {/* Dedicated Animated Baraat Procession & Car Timeline */}
         <BaraatJourney onNavigateToVenue={handleNavigate} />
 
-        {/* Google Maps & Dedicated Venue Section */}
+        {/* 2 Official Venues & Google Maps Section */}
         <GoogleMapsSection />
+
+        {/* Couple Introduction & Portraits */}
+        <CoupleIntroduction />
+
+        {/* Traditional Printed Wedding Invitation Card Viewer */}
+        <OriginalCardViewer />
 
         {/* Dress Code Inspiration Section */}
         <DressCodeSection />
@@ -122,7 +142,7 @@ export function App() {
         {/* Photo Gallery & Lightbox */}
         <PhotoGallery />
 
-        {/* Family Blessings & Coordinators Contact */}
+        {/* Family Blessings, Bal Manuhar & Contacts */}
         <FamilyContact />
       </main>
 
@@ -151,6 +171,14 @@ export function App() {
         onClose={() => setShareModalOpen(false)}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <LanguageProvider>
+      <WeddingAppContent />
+    </LanguageProvider>
   );
 }
 

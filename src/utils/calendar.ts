@@ -3,27 +3,24 @@ import { weddingConfig } from '../config/weddingConfig';
 
 /**
  * Format date for Google Calendar and ICS
- * For all-day events: YYYYMMDD
- * For timed events: YYYYMMDDTHHmmssZ
  */
 
 export function generateGoogleCalendarUrl(event?: WeddingEvent): string {
   const isSingle = !!event;
   const title = isSingle
     ? `${event.title} — Kundan & Chanda Wedding`
-    : `Kundan & Chanda Royal Wedding Celebrations`;
+    : `Kundan Kunj & Kumari Chanda Royal Wedding Celebrations`;
 
   const details = isSingle
     ? `${event.description}\n\nVenue: ${event.venueName}, ${event.venueAddress || 'Purnea, Bihar'}\n\nWebsite: ${weddingConfig.sharing.websiteUrl}`
-    : `Wedding celebrations of Kundan & Chanda in Purnea, Bihar.\n\n5 Dec: Haldi & Matkor\n6 Dec: Wedding Ceremony & Baraat\n7 Dec: Bahu Bhoj\n\nWebsite: ${weddingConfig.sharing.websiteUrl}`;
+    : `The Kundan Chanda Wedding Celebrations in Purnea, Bihar.\n\n5 Dec: Satyanarayan Pujan, Haldi (12-4 PM), Mehendi & Matkor (6-8 PM)\n6 Dec: Royal Baraat (5 PM) & Shubh Vivah (8 PM)\n7 Dec: Bahu Bhoj (6 PM onwards)\n\nWebsite: ${weddingConfig.sharing.websiteUrl}`;
 
   const location = isSingle
     ? `${event.venueName}, ${event.venueAddress || 'Purnea, Bihar'}`
-    : `Wedding Hall, Purnea, Bihar`;
+    : `Banmankhi & Belauri, Purnea, Bihar, India`;
 
-  // Date formatted: YYYYMMDD for all-day events
+  // Date formatted: YYYYMMDD
   const dateStr = isSingle ? event.dateISO.replace(/-/g, '') : '20261206';
-  // Next day for all-day end
   const endDateStr = isSingle
     ? getNextDayISO(event.dateISO).replace(/-/g, '')
     : '20261208';
@@ -45,15 +42,15 @@ export function downloadIcsFile(event?: WeddingEvent): void {
   const isSingle = !!event;
   const title = isSingle
     ? `${event.title} - Kundan & Chanda Wedding`
-    : `Kundan & Chanda Royal Wedding Celebrations`;
+    : `The Kundan Chanda Wedding Celebrations`;
 
   const description = isSingle
     ? `${event.description} - Venue: ${event.venueName}`
-    : `Wedding Celebrations of Kundan & Chanda in Purnea, Bihar`;
+    : `Royal Wedding Celebrations of Kundan Kunj & Kumari Chanda in Purnea, Bihar`;
 
   const location = isSingle
     ? `${event.venueName}, ${event.venueAddress || 'Purnea, Bihar'}`
-    : `Wedding Hall, Purnea, Bihar`;
+    : `Banmankhi & Belauri, Purnea, Bihar, India`;
 
   const startDateStr = isSingle ? event.dateISO.replace(/-/g, '') : '20261206';
   const endDateStr = isSingle ? getNextDayISO(event.dateISO).replace(/-/g, '') : '20261208';
@@ -63,7 +60,7 @@ export function downloadIcsFile(event?: WeddingEvent): void {
   const icsContent = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Kundan Weds Chanda//Wedding Invitation//EN',
+    'PRODID:-//The Kundan Chanda Wedding//Wedding Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'X-WR-TIMEZONE:Asia/Kolkata',

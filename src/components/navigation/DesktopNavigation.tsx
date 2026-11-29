@@ -1,7 +1,8 @@
 import React from 'react';
 import { weddingConfig } from '../../config/weddingConfig';
 import { RoyalMonogram } from '../common/RoyalMotifs';
-import { Calendar, Share2 } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { Calendar, Share2, Globe } from 'lucide-react';
 
 interface DesktopNavigationProps {
   activeSection: string;
@@ -16,14 +17,16 @@ export const DesktopNavigation: React.FC<DesktopNavigationProps> = ({
   onOpenCalendarModal,
   onOpenShareModal,
 }) => {
+  const { language, toggleLanguage, t } = useLanguage();
+
   const navLinks = [
-    { id: 'invitation', label: 'Invitation' },
-    { id: 'events', label: 'Events' },
-    { id: 'baraat', label: 'The Baraat' },
-    { id: 'venue', label: 'Venues & Map' },
-    { id: 'dress-code', label: 'Dress Code' },
-    { id: 'gallery', label: 'Gallery' },
-    { id: 'family', label: 'Family & Blessings' },
+    { id: 'invitation', labelEn: 'Invitation', labelHi: 'निमंत्रण' },
+    { id: 'invitation-card', labelEn: 'Traditional Card', labelHi: 'पावन पत्रिका' },
+    { id: 'events', labelEn: 'Schedule (7)', labelHi: 'कार्यक्रम' },
+    { id: 'baraat', labelEn: 'The Baraat', labelHi: 'शाही बारात' },
+    { id: 'venue', labelEn: 'Venues & Map', labelHi: 'विवाह स्थल' },
+    { id: 'couple', labelEn: 'Couple', labelHi: 'वर-वधू' },
+    { id: 'family', labelEn: 'Family', labelHi: 'स्नेही स्वजन' },
   ];
 
   return (
@@ -38,16 +41,16 @@ export const DesktopNavigation: React.FC<DesktopNavigationProps> = ({
           <RoyalMonogram size={48} />
           <div>
             <span className="font-couple text-xl font-bold text-maroon block leading-tight group-hover:text-gold-dark transition-colors">
-              {weddingConfig.couple.groom.name} &amp; {weddingConfig.couple.bride.name}
+              {weddingConfig.couple.groom.displayName} &amp; {weddingConfig.couple.bride.displayName}
             </span>
-            <span className="text-[11px] font-heading uppercase tracking-widest text-gold-deep block font-medium">
-              6 December 2026 • Purnea
+            <span className="text-[11px] font-hindi tracking-wider text-gold-deep block font-bold">
+              {weddingConfig.couple.groom.nameHindi} संग {weddingConfig.couple.bride.nameHindi}
             </span>
           </div>
         </button>
 
         {/* Center: Navigation Links */}
-        <nav className="flex items-center space-x-1 lg:space-x-2">
+        <nav className="flex items-center space-x-1 lg:space-x-1.5">
           {navLinks.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -60,21 +63,31 @@ export const DesktopNavigation: React.FC<DesktopNavigationProps> = ({
                     : 'text-maroon-900/80 hover:text-maroon hover:bg-gold/15'
                 }`}
               >
-                {link.label}
+                {language === 'hi' ? link.labelHi : link.labelEn}
               </button>
             );
           })}
         </nav>
 
-        {/* Right: Quick Action Buttons */}
-        <div className="flex items-center gap-2.5">
+        {/* Right: Quick Action Buttons & Language Switcher */}
+        <div className="flex items-center gap-2">
+          {/* Language Toggle */}
+          <button
+            onClick={toggleLanguage}
+            className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gold/15 hover:bg-gold/25 text-maroon text-xs font-bold border border-gold/50 transition-all"
+            title="Toggle Language"
+          >
+            <Globe className="w-3.5 h-3.5 text-gold-deep" />
+            <span>{language === 'hi' ? 'EN' : 'हिन्दी'}</span>
+          </button>
+
           <button
             onClick={onOpenCalendarModal}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold/15 hover:bg-gold/25 text-maroon text-xs font-semibold border border-gold/40 transition-all"
             title="Add to Calendar"
           >
             <Calendar className="w-3.5 h-3.5 text-maroon" />
-            <span>Calendar</span>
+            <span>{t('कैलेंडर', 'Calendar')}</span>
           </button>
 
           <button
@@ -83,7 +96,7 @@ export const DesktopNavigation: React.FC<DesktopNavigationProps> = ({
             title="Share with family and friends"
           >
             <Share2 className="w-3.5 h-3.5 text-gold-light" />
-            <span>Share</span>
+            <span>{t('साझा करें', 'Share')}</span>
           </button>
         </div>
       </div>

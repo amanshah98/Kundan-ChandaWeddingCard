@@ -1,27 +1,31 @@
 import React, { useState } from 'react';
 import { VenueDetail } from '../../types/wedding';
-import { MapPin, Navigation, Copy, Check, Share2, Compass } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { MapPin, Navigation, Copy, Check, Share2, AlertCircle } from 'lucide-react';
 
 interface VenueCardProps {
   venue: VenueDetail;
 }
 
 export const VenueCard: React.FC<VenueCardProps> = ({ venue }) => {
+  const { language, t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleCopyAddress = () => {
-    if (!venue.address) return;
-    const fullText = `${venue.name}, ${venue.address}`;
+    const addressToCopy = language === 'hi' ? venue.addressHi : venue.addressEn;
+    const fullText = `${venue.name}\n${addressToCopy}`;
     navigator.clipboard.writeText(fullText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
 
   const handleShareWhatsApp = () => {
+    const addressText = language === 'hi' ? venue.addressHi : venue.addressEn;
     const message = encodeURIComponent(
-      `📍 Wedding Venue Location:\n*${venue.name}* (${venue.role})\nAddress: ${
-        venue.address || 'Purnea, Bihar'
-      }\n${venue.googleMapsUrl ? `Google Maps: ${venue.googleMapsUrl}` : ''}`
+      `📍 *${language === 'hi' ? venue.nameHindi : venue.name}*\n` +
+      `(${language === 'hi' ? venue.roleHindi : venue.role})\n` +
+      `पता: ${addressText}\n` +
+      `${venue.googleMapsUrl ? `Google Maps: ${venue.googleMapsUrl}` : 'Google Maps: Exact location will be updated soon'}`
     );
     window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank');
   };
@@ -32,101 +36,100 @@ export const VenueCard: React.FC<VenueCardProps> = ({ venue }) => {
       className="flex flex-col justify-between rounded-3xl bg-gradient-to-b from-[#FFFDF9] via-[#FFF9EE] to-[#FFF5E1] border-2 border-gold/70 shadow-card hover:shadow-royal transition-all duration-300 overflow-hidden text-left"
     >
       {/* Venue Photo & Role Badge */}
-      <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-maroon-900">
+      <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-maroon-900">
         <img
           src={venue.image}
           alt={venue.name}
           loading="lazy"
           className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/80 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-maroon-950/85 via-maroon-950/30 to-transparent" />
 
         {/* Role Pill */}
         <div className="absolute top-3 left-3">
           <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-gold text-maroon-950 shadow-md border border-white/60">
-            {venue.role}
+            {language === 'hi' ? venue.roleHindi : venue.role}
           </span>
         </div>
 
         {/* Venue Title over image base */}
         <div className="absolute bottom-3 left-3 right-3">
           <h3 className="font-heading text-xl sm:text-2xl font-bold text-white drop-shadow-md">
-            {venue.name}
+            {language === 'hi' ? venue.nameHindi : venue.name}
           </h3>
-          {venue.nameHindi && (
-            <p className="font-hindi text-gold-shimmer text-xs sm:text-sm font-semibold">
-              {venue.nameHindi}
-            </p>
-          )}
+          <p className="font-hindi text-gold-shimmer text-xs sm:text-sm font-semibold">
+            {language === 'hi' ? venue.name : venue.nameHindi}
+          </p>
         </div>
       </div>
 
       {/* Details Body */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-        <div className="space-y-3">
+      <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+        <div className="space-y-3.5">
           {/* Address Line */}
-          <div className="flex items-start gap-2.5 p-3 rounded-xl bg-gold/10 border border-gold/30">
+          <div className="flex items-start gap-2.5 p-3.5 rounded-xl bg-gold/10 border border-gold/30">
             <MapPin className="w-5 h-5 text-maroon flex-shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm">
-              <span className="block font-semibold text-maroon-900">
-                {venue.address || 'Address will be updated soon'}
+              <span className="block font-semibold text-maroon-900 leading-relaxed">
+                {language === 'hi' ? venue.addressHi : venue.addressEn}
               </span>
               {venue.landmark && (
-                <span className="block text-maroon-800/80 text-xs mt-0.5">
-                  Landmark: {venue.landmark}
+                <span className="block text-maroon-800/80 text-xs mt-1">
+                  {t('प्रमुख पहचान', 'Landmark')}: {venue.landmark}
                 </span>
               )}
             </div>
           </div>
 
-          {/* Embedded Google Maps if URL is available */}
-          {venue.embedMapUrl ? (
-            <div className="w-full h-44 rounded-xl overflow-hidden border border-gold/40 shadow-inner">
-              <iframe
-                title={`Map for ${venue.name}`}
-                src={venue.embedMapUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          ) : (
-            <div className="w-full py-4 px-3 rounded-xl bg-ivory-200/60 border border-gold/30 text-center">
-              <Compass className="w-6 h-6 text-gold-deep mx-auto mb-1 opacity-70" />
-              <p className="text-xs font-medium text-maroon-800">
-                Exact Map Location Pin
-              </p>
-              <p className="text-[11px] text-maroon-700/80 italic mt-0.5">
-                Location link will be updated soon by the wedding host.
-              </p>
+          {/* Confirmed Functions List */}
+          <div className="p-3 rounded-xl bg-white/70 border border-gold/25 space-y-1">
+            <span className="text-[11px] uppercase tracking-wider text-maroon-800 font-bold block">
+              {t('इस स्थल पर आयोजित कार्यक्रम', 'Functions at this Venue')}:
+            </span>
+            <ul className="space-y-1">
+              {(language === 'hi' ? venue.confirmedFunctionsHindi : venue.confirmedFunctions).map((fn, idx) => (
+                <li key={idx} className="text-xs text-maroon-900 flex items-center gap-1.5 font-medium">
+                  <span className="text-gold text-sm font-bold">✦</span>
+                  <span>{fn}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Map Status Notice */}
+          {!venue.isConfirmedLocation && (
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-300/80 flex items-start gap-2 text-amber-900 text-xs">
+              <AlertCircle className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
+              <span>
+                {t(
+                  'सटीक गूगल मैप्स लोकेशन शीघ्र अपडेट कर दी जाएगी। पता पूर्णतः प्रमाणित है।',
+                  'Exact Google Maps location will be updated soon. The address is confirmed.'
+                )}
+              </span>
             </div>
           )}
         </div>
 
         {/* Action Buttons: Directions, Copy, WhatsApp */}
         <div className="pt-3 border-t border-gold/40 space-y-2">
-          {/* Directions Button */}
-          {venue.googleMapsUrl || venue.directionsUrl ? (
+          {venue.googleMapsUrl ? (
             <a
-              href={venue.googleMapsUrl || venue.directionsUrl || '#'}
+              href={venue.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-maroon hover:bg-maroon-800 text-ivory text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-maroon hover:bg-maroon-800 text-ivory text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95"
             >
               <Navigation className="w-4 h-4 text-gold-light" />
-              <span>Get Directions</span>
+              <span>{t('गूगल मैप्स पर देखें', 'Get Google Maps Directions')}</span>
             </a>
           ) : (
             <button
               disabled
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-maroon/20 text-maroon-900/50 text-xs sm:text-sm font-medium cursor-not-allowed border border-maroon/10"
-              title="Google Maps link will be updated soon"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-maroon/20 text-maroon-900/60 text-xs sm:text-sm font-medium cursor-not-allowed border border-maroon/10"
+              title="Location link will be updated soon"
             >
               <Navigation className="w-4 h-4 text-maroon/40" />
-              <span>Location will be updated soon</span>
+              <span>{t('सटीक मैप लिंक शीघ्र उपलब्ध होगा', 'Exact Maps link updating soon')}</span>
             </button>
           )}
 
@@ -134,18 +137,17 @@ export const VenueCard: React.FC<VenueCardProps> = ({ venue }) => {
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={handleCopyAddress}
-              disabled={!venue.address}
               className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-white/80 hover:bg-white text-maroon-900 border border-gold/50 text-xs font-medium transition-all"
             >
               {copied ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-emerald-600" />
-                  <span className="text-emerald-700 font-semibold">Copied!</span>
+                  <span className="text-emerald-700 font-semibold">{t('कॉपी हुआ!', 'Copied!')}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-maroon" />
-                  <span>Copy Address</span>
+                  <span>{t('पता कॉपी करें', 'Copy Address')}</span>
                 </>
               )}
             </button>
@@ -155,7 +157,7 @@ export const VenueCard: React.FC<VenueCardProps> = ({ venue }) => {
               className="flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-semibold transition-all"
             >
               <Share2 className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Share Location</span>
+              <span>{t('लोकेशन भेजें', 'Share Location')}</span>
             </button>
           </div>
         </div>

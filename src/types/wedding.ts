@@ -3,14 +3,25 @@ export interface WeddingEvent {
   title: string;
   titleHindi: string;
   date: string;
+  dateHindi?: string;
   day: string;
+  dayHindi?: string;
   dateISO: string; // YYYY-MM-DD
-  time: string | null;
+  startTime?: string | null; // e.g. "12:00 PM"
+  endTime?: string | null;   // e.g. "04:00 PM"
+  time: string | null;       // Display string or null
+  timeHindi?: string | null;
   timeLabel?: string;
+  isConfirmedTime: boolean;
+  startDateTimeISO?: string; // For dynamic upcoming tracker e.g. "2026-12-05T12:00:00+05:30"
+  endDateTimeISO?: string;   // e.g. "2026-12-05T16:00:00+05:30"
   venueName: string;
+  venueNameHindi: string;
   venueAddress: string | null;
+  venueAddressHindi: string | null;
   googleMapsUrl: string | null;
   description: string;
+  descriptionHindi: string;
   theme: {
     name: string;
     primaryColor: string;
@@ -18,8 +29,9 @@ export interface WeddingEvent {
     accentColor: string;
     bgGradient: string;
   };
-  dressCode: {
+  dressCode?: {
     title: string;
+    titleHindi?: string;
     colors: Array<{ name: string; hex: string }>;
     menInspiration: string;
     womenInspiration: string;
@@ -27,47 +39,48 @@ export interface WeddingEvent {
   };
   image: string;
   badge?: string;
+  badgeHindi?: string;
 }
 
 export interface VenueDetail {
   id: string;
   name: string;
-  nameHindi?: string;
-  role: string; // e.g. "Baraat Assembly & Pickup" | "Main Wedding Venue" | "Haldi Venue"
-  address: string | null;
+  nameHindi: string;
+  role: string;
+  roleHindi: string;
+  addressEn: string;
+  addressHi: string;
   landmark?: string | null;
   city: string;
   googleMapsUrl: string | null;
   embedMapUrl: string | null;
   directionsUrl: string | null;
+  isConfirmedLocation: boolean;
   image: string;
-  contactPerson?: {
-    name: string | null;
-    phone: string | null;
-    role: string | null;
-  };
+  confirmedFunctions: string[];
+  confirmedFunctionsHindi: string[];
 }
 
 export interface BaraatConfig {
   title: string;
   titleHindi: string;
   date: string;
-  reportingTime: string | null;
-  departureTime: string | null;
+  dateHindi: string;
+  reportingTime: string;
+  departureTime: string | null; // To be confirmed
   pickupLocation: string;
-  pickupAddress: string | null;
+  pickupLocationHindi: string;
+  pickupAddress: string;
+  pickupAddressHindi: string;
   destination: string;
-  destinationAddress: string | null;
+  destinationHindi: string;
+  destinationAddress: string;
+  destinationAddressHindi: string;
   transportationType: string;
   descriptionEn: string;
   descriptionHi: string;
   notes: string[];
-  coordinator: {
-    name: string | null;
-    phone: string | null;
-    whatsapp: string | null;
-  };
-  pickupMapUrl: string | null;
+  pickupMapUrl: string;
   destinationMapUrl: string | null;
   routeMapUrl: string | null;
 }
@@ -77,69 +90,107 @@ export interface GalleryPhoto {
   url: string;
   thumbnailUrl?: string;
   title: string;
+  titleHindi?: string;
   caption: string;
+  captionHindi?: string;
   category: 'ceremony' | 'pre-wedding' | 'couple' | 'decor' | 'family';
-}
-
-export interface FamilyMember {
-  relation: string;
-  relationHindi?: string;
-  names: string[];
 }
 
 export interface FamilyConfig {
   groomSide: {
     title: string;
     titleHindi: string;
-    parents: string[];
-    elders: string[];
-    welcomeMessage?: string;
+    parents: {
+      father: string;
+      fatherHindi: string;
+      mother: string;
+      motherHindi: string;
+    };
+    akankshi: {
+      mother: string;
+      father: string;
+    };
+    swagatakankshi: {
+      mamaJi: string[];
+      jijaJi: string[];
+    };
+    balManuhar: {
+      text: string;
+      subtext?: string;
+    };
+    snehSahit: string;
   };
   brideSide: {
     title: string;
     titleHindi: string;
-    parents: string[];
-    elders: string[];
-    welcomeMessage?: string;
+    parents: {
+      father: string;
+      fatherHindi: string;
+      mother: string;
+      motherHindi: string;
+    };
+    elders: {
+      badiMaa: string;
+      badePapa: string;
+    };
   };
-  coordinators: Array<{
-    name: string | null;
-    role: string;
-    phone: string | null;
-    whatsapp: string | null;
+  contacts: Array<{
+    phone: string;
+    displayPhone: string;
+    whatsapp: string;
+    label: string;
+    labelHindi: string;
   }>;
+  contactsVisible: boolean;
 }
 
 export interface WeddingConfig {
+  projectName: string;
+  githubRepoName: string;
   couple: {
     groom: {
-      name: string;
-      nameHindi: string;
+      displayName: string;
       fullName: string;
-      designation?: string;
+      nameHindi: string;
+      traditionalTitle: string;
+      father: string;
+      mother: string;
       bio?: string;
+      image?: string;
     };
     bride: {
-      name: string;
-      nameHindi: string;
+      displayName: string;
       fullName: string;
-      designation?: string;
+      nameHindi: string;
+      traditionalTitle: string;
+      father: string;
+      mother: string;
+      badiMaa: string;
+      badePapa: string;
       bio?: string;
+      image?: string;
     };
     hashtag: string;
     monogram: string;
+    taglineEn: string;
+    taglineHi: string;
   };
   weddingDate: {
-    display: string;
-    day: string;
+    displayEn: string;
+    displayHi: string;
+    dayEn: string;
+    dayHi: string;
     date: number;
-    month: string;
+    monthEn: string;
+    monthHi: string;
     year: number;
-    countdownTarget: string; // ISO string in IST, e.g. "2026-12-06T00:00:00+05:30"
+    ceremonyTime: string;
+    ceremonyTimeHindi: string;
+    countdownTarget: string; // "2026-12-06T20:00:00+05:30"
     timezone: string;
   };
   location: {
-    city: string;
+    district: string;
     state: string;
     country: string;
   };
@@ -151,11 +202,12 @@ export interface WeddingConfig {
   music: {
     title: string;
     artist: string;
-    audioUrl: string | null; // Null or path to shehnai/instrumental track
+    audioUrl: string | null;
   };
   sharing: {
     websiteUrl: string;
     ogImage: string;
-    whatsappMessage: string;
+    whatsappMessageHi: string;
+    whatsappMessageEn: string;
   };
 }

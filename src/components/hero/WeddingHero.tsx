@@ -1,8 +1,9 @@
 import React from 'react';
 import { GaneshMotif, RoyalDivider, FloralCorner, MarigoldGarland, RoyalMonogram } from '../common/RoyalMotifs';
 import { WeddingCountdown } from './WeddingCountdown';
-import { Calendar, Share2, MapPin, ChevronDown, Sparkles } from 'lucide-react';
+import { Calendar, Share2, MapPin, ChevronDown, Sparkles, Clock, Globe } from 'lucide-react';
 import { weddingConfig } from '../../config/weddingConfig';
+import { useLanguage } from '../../context/LanguageContext';
 
 interface WeddingHeroProps {
   onOpenCalendarModal: () => void;
@@ -15,6 +16,9 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
   onOpenShareModal,
   onNavigateToSection,
 }) => {
+  const { language, toggleLanguage, t } = useLanguage();
+  const { couple, weddingDate, location } = weddingConfig;
+
   return (
     <section
       id="invitation"
@@ -31,8 +35,20 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
         <MarigoldGarland />
       </div>
 
+      {/* Language Switcher Button (Floating Top Left) */}
+      <div className="fixed top-4 left-4 sm:top-6 sm:left-6 z-40">
+        <button
+          onClick={toggleLanguage}
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory-50/95 hover:bg-gold/20 text-maroon border border-gold/70 text-xs font-bold shadow-md backdrop-blur-sm transition-all duration-200 active:scale-95"
+          aria-label="Toggle language between Hindi and English"
+        >
+          <Globe className="w-3.5 h-3.5 text-gold-deep" />
+          <span>{language === 'hi' ? 'English' : 'हिन्दी'}</span>
+        </button>
+      </div>
+
       {/* Main Hero Card Container with Royal Borders */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto mt-6 sm:mt-10 p-5 sm:p-10 md:p-12 rounded-3xl bg-gradient-to-b from-[#FFFDF9]/95 via-[#FFF8E7]/90 to-[#FFF3D6]/95 border-2 border-gold shadow-royal backdrop-blur-sm">
+      <div className="relative z-10 w-full max-w-4xl mx-auto mt-8 sm:mt-12 p-5 sm:p-10 md:p-12 rounded-3xl bg-gradient-to-b from-[#FFFDF9]/95 via-[#FFF8E7]/90 to-[#FFF3D6]/95 border-2 border-gold shadow-royal backdrop-blur-sm">
         {/* Ornate Corner Artworks */}
         <FloralCorner position="top-left" size={70} color="#C5A059" className="absolute top-2 left-2" />
         <FloralCorner position="top-right" size={70} color="#C5A059" className="absolute top-2 right-2" />
@@ -46,45 +62,48 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
             ॥ श्री गणेशाय नमः ॥
           </h2>
           <p className="font-heading italic text-maroon-700 text-sm sm:text-base mt-0.5 tracking-wide">
-            With the divine blessings of Lord Ganesha
+            {t('भगवान श्री गणेश की असीम अनुकम्पा से', 'With the divine blessings of Lord Ganesha')}
           </p>
         </div>
 
         <RoyalDivider variant="ornate" className="my-4 text-gold" />
 
         {/* Family Greeting */}
-        <p className="font-heading italic text-maroon-800 text-base sm:text-xl font-medium tracking-wide">
-          Together with our families
+        <p className="font-heading italic text-maroon-800 text-base sm:text-xl font-medium tracking-wide uppercase">
+          {t('समस्त महलदार परिवार की ओर से स्नेह निमंत्रण', 'TOGETHER WITH OUR FAMILIES')}
         </p>
 
         <p className="font-body text-maroon-900/80 text-xs sm:text-sm max-w-lg mx-auto mt-1 mb-4 leading-relaxed">
-          With immense joy and heartfelt blessings, we invite you to celebrate the wedding of
+          {t(
+            'परमपिता परमेश्वर की असीम अनुकम्पा से हमारे जीवन के इस शुभ अवसर पर आपकी स्नेहमयी उपस्थिति सादर प्रार्थनीय है।',
+            'With immense joy and heartfelt blessings, we invite you to celebrate the wedding of'
+          )}
         </p>
 
         {/* Couple Names Banner */}
         <div className="my-3 sm:my-5 flex flex-col items-center justify-center">
           <div className="inline-flex items-center justify-center gap-2 sm:gap-4 flex-wrap">
             <h1 className="font-couple text-4xl sm:text-6xl md:text-7xl font-bold text-maroon tracking-tight drop-shadow-sm">
-              {weddingConfig.couple.groom.name}
+              {couple.groom.displayName}
             </h1>
             <span className="font-script text-3xl sm:text-5xl text-gold font-normal px-1 select-none">
-              weds
+              &amp;
             </span>
             <h1 className="font-couple text-4xl sm:text-6xl md:text-7xl font-bold text-maroon tracking-tight drop-shadow-sm">
-              {weddingConfig.couple.bride.name}
+              {couple.bride.displayName}
             </h1>
           </div>
 
           {/* Hindi Names */}
-          <p className="font-hindi text-maroon-800 text-lg sm:text-2xl font-semibold mt-2">
-            {weddingConfig.couple.groom.nameHindi} संग {weddingConfig.couple.bride.nameHindi}
+          <p className="font-hindi text-maroon-800 text-lg sm:text-2xl font-bold mt-2">
+            {couple.groom.nameHindi} संग {couple.bride.displayName === 'Chanda' ? 'चंदा' : couple.bride.nameHindi}
           </p>
 
           {/* Tagline */}
           <div className="flex items-center justify-center gap-2 mt-3">
             <Sparkles className="w-4 h-4 text-gold" />
             <p className="font-heading italic text-base sm:text-xl text-maroon-700 tracking-wide">
-              “Two Hearts, One Beautiful Beginning”
+              “{language === 'hi' ? couple.taglineHi : couple.taglineEn}”
             </p>
             <Sparkles className="w-4 h-4 text-gold" />
           </div>
@@ -99,19 +118,24 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
         <div className="my-4 inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-6 py-3 rounded-2xl bg-gradient-to-r from-gold/15 via-gold/25 to-gold/15 border border-gold/50 shadow-sm">
           <div className="flex items-center gap-2">
             <Calendar className="w-5 h-5 text-maroon" />
-            <span className="font-couple font-bold text-maroon text-lg sm:text-xl tracking-wide">
-              {weddingConfig.weddingDate.display}
+            <span className="font-couple font-bold text-maroon text-base sm:text-xl tracking-wide">
+              {language === 'hi' ? weddingDate.displayHi : weddingDate.displayEn}
             </span>
+          </div>
+          <span className="hidden sm:inline text-gold-dark font-serif">•</span>
+          <div className="flex items-center gap-1.5 text-maroon font-semibold text-sm sm:text-base">
+            <Clock className="w-4 h-4 text-maroon" />
+            <span>{language === 'hi' ? weddingDate.ceremonyTimeHindi : weddingDate.ceremonyTime}</span>
           </div>
           <span className="hidden sm:inline text-gold-dark font-serif">•</span>
           <div className="flex items-center gap-1.5 text-maroon-800 font-semibold text-sm sm:text-base">
             <MapPin className="w-4 h-4 text-maroon" />
-            <span>{weddingConfig.location.city}, {weddingConfig.location.state}</span>
+            <span>{location.district}, {location.state}</span>
           </div>
         </div>
 
-        {/* Real-time Countdown */}
-        <WeddingCountdown targetDate={weddingConfig.weddingDate.countdownTarget} />
+        {/* Real-time Countdown with Next Celebration Tracker */}
+        <WeddingCountdown targetDate={weddingDate.countdownTarget} />
 
         {/* Quick Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6">
@@ -120,7 +144,7 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
             className="flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-maroon-700 via-maroon to-maroon-800 text-ivory hover:text-white font-medium text-sm sm:text-base shadow-md hover:shadow-royal-gold transition-all duration-300 transform active:scale-95 border border-gold/70 group"
           >
             <Calendar className="w-4 h-4 text-gold-light group-hover:scale-110 transition-transform" />
-            <span>Add to Calendar</span>
+            <span>{t('कैलेंडर में जोड़ें', 'Add to Calendar')}</span>
           </button>
 
           <button
@@ -128,14 +152,14 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
             className="flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-dark text-maroon-900 hover:text-maroon-950 font-semibold text-sm sm:text-base shadow-md hover:shadow-glow transition-all duration-300 transform active:scale-95 border border-amber-300 group"
           >
             <Share2 className="w-4 h-4 text-maroon group-hover:scale-110 transition-transform" />
-            <span>Share Invitation</span>
+            <span>{t('निमंत्रण साझा करें', 'Share Invitation')}</span>
           </button>
 
           <button
-            onClick={() => onNavigateToSection('baraat')}
+            onClick={() => onNavigateToSection('events')}
             className="flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ivory-100 hover:bg-ivory-200 text-maroon border border-maroon/30 font-medium text-sm sm:text-base shadow-sm transition-all duration-300"
           >
-            <span>Baraat Details</span>
+            <span>{t('कार्यक्रम विवरण', 'View Schedule')}</span>
           </button>
         </div>
       </div>
@@ -147,7 +171,7 @@ export const WeddingHero: React.FC<WeddingHeroProps> = ({
         aria-label="Scroll down to invitation message"
       >
         <span className="font-heading italic text-xs sm:text-sm tracking-wider uppercase font-semibold">
-          Scroll to Explore Celebration
+          {t('पावन निमंत्रण पत्र देखें', 'Scroll to Explore Celebration')}
         </span>
         <ChevronDown className="w-5 h-5 text-gold animate-bounce" />
       </button>

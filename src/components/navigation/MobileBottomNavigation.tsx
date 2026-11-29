@@ -1,5 +1,6 @@
 import React from 'react';
-import { Heart, Calendar, Car, MapPin, Image } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+import { Heart, Calendar, Car, MapPin, BookOpen } from 'lucide-react';
 
 interface MobileBottomNavigationProps {
   activeSection: string;
@@ -10,12 +11,14 @@ export const MobileBottomNavigation: React.FC<MobileBottomNavigationProps> = ({
   activeSection,
   onNavigate,
 }) => {
+  const { language } = useLanguage();
+
   const navItems = [
-    { id: 'invitation', label: 'Invitation', hindi: 'निमंत्रण', icon: Heart },
-    { id: 'events', label: 'Events', hindi: 'कार्यक्रम', icon: Calendar },
-    { id: 'baraat', label: 'Baraat', hindi: 'बारात', icon: Car },
-    { id: 'venue', label: 'Venue', hindi: 'स्थान', icon: MapPin },
-    { id: 'gallery', label: 'Gallery', hindi: 'स्मृतियां', icon: Image },
+    { id: 'invitation', labelEn: 'Invitation', labelHi: 'निमंत्रण', icon: Heart },
+    { id: 'events', labelEn: 'Schedule', labelHi: 'कार्यक्रम', icon: Calendar },
+    { id: 'baraat', labelEn: 'Baraat', labelHi: 'बारात', icon: Car },
+    { id: 'venue', labelEn: 'Venues', labelHi: 'स्थान', icon: MapPin },
+    { id: 'card-viewer', labelEn: 'Card', labelHi: 'पत्रिका', icon: BookOpen },
   ];
 
   return (
@@ -38,7 +41,7 @@ export const MobileBottomNavigation: React.FC<MobileBottomNavigationProps> = ({
                   ? 'text-maroon font-bold'
                   : 'text-maroon-800/70 hover:text-maroon'
               }`}
-              aria-label={item.label}
+              aria-label={language === 'hi' ? item.labelHi : item.labelEn}
               aria-current={isActive ? 'page' : undefined}
             >
               {/* Active Indicator Top Pill */}
@@ -59,7 +62,7 @@ export const MobileBottomNavigation: React.FC<MobileBottomNavigationProps> = ({
 
               {/* Text Label */}
               <span className="text-[10px] tracking-tight mt-0.5 leading-none font-medium">
-                {item.label}
+                {language === 'hi' ? item.labelHi : item.labelEn}
               </span>
             </button>
           );
