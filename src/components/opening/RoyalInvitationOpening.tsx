@@ -197,17 +197,17 @@ export const RoyalInvitationOpening: React.FC<RoyalInvitationOpeningProps> = ({
           </button>
 
           {/* Subtitle / Alternate without music */}
-          <div className="flex items-center justify-center gap-3 text-xs text-maroon-800/70 pt-1">
-            <span className="inline-flex items-center gap-1">
-              <Music className="w-3.5 h-3.5 text-gold" />
-              Includes celebratory Shehnai music
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 text-xs text-maroon-800/80 pt-1">
+            <span className="inline-flex items-center gap-1.5 font-hindi font-medium">
+              <Music className="w-3.5 h-3.5 text-gold-deep" />
+              <span>शुभ शहनाई : उस्ताद बिस्मिल्लाह खाँ (शुभ आगमन)</span>
             </span>
-            <span>•</span>
+            <span className="hidden sm:inline text-gold">•</span>
             <button
               onClick={() => handleOpenInvitation(false)}
-              className="underline hover:text-maroon transition-colors"
+              className="text-[11px] underline hover:text-maroon transition-colors text-maroon-700/70"
             >
-              Open quietly
+              बिना संगीत खोलें (Open quietly)
             </button>
           </div>
         </div>

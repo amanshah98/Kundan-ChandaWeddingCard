@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
+import { AudioProvider } from './context/AudioContext';
+import { useWeddingMusic } from './hooks/useWeddingMusic';
 import { RoyalInvitationOpening } from './components/opening/RoyalInvitationOpening';
 import { DesktopNavigation } from './components/navigation/DesktopNavigation';
 import { MobileBottomNavigation } from './components/navigation/MobileBottomNavigation';
@@ -14,14 +16,14 @@ import { DressCodeSection } from './components/dresscode/DressCodeSection';
 import { PhotoGallery } from './components/gallery/PhotoGallery';
 import { FamilyContact } from './components/family/FamilyContact';
 import { WeddingFooter } from './components/footer/WeddingFooter';
-import { MusicToggle } from './components/music/MusicToggle';
+import { MusicPlayer } from './components/MusicPlayer';
 import { CalendarModal } from './components/calendar/CalendarModal';
 import { WhatsAppShareModal } from './components/sharing/WhatsAppShareModal';
 import { WeddingEvent } from './types/wedding';
 
 function WeddingAppContent() {
   const [isOpened, setIsOpened] = useState(false);
-  const [musicTrigger, setMusicTrigger] = useState(false);
+  const { play: playMusic } = useWeddingMusic();
   const [activeSection, setActiveSection] = useState('invitation');
 
   // Modals state
@@ -89,14 +91,14 @@ function WeddingAppContent() {
         <RoyalInvitationOpening
           onOpen={() => setIsOpened(true)}
           onEnableMusic={() => {
-            setMusicTrigger(true);
+            playMusic();
             setIsOpened(true);
           }}
         />
       )}
 
       {/* 2. Floating Royal Music Player */}
-      <MusicToggle autoPlayTrigger={musicTrigger} />
+      <MusicPlayer />
 
       {/* 3. Desktop Sticky Top Navigation */}
       <DesktopNavigation
@@ -177,7 +179,9 @@ function WeddingAppContent() {
 export function App() {
   return (
     <LanguageProvider>
-      <WeddingAppContent />
+      <AudioProvider>
+        <WeddingAppContent />
+      </AudioProvider>
     </LanguageProvider>
   );
 }

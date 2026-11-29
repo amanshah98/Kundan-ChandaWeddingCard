@@ -144,6 +144,18 @@ export interface FamilyConfig {
   contactsVisible: boolean;
 }
 
+export interface MusicConfig {
+  trackName: string;
+  artist: string;
+  album: string;
+  raga?: string;
+  appleMusicUrl: string;
+  audioPath: string;
+  initialVolume: number;
+  fadeInDuration: number;
+  tooltipText: string;
+}
+
 export interface WeddingConfig {
   projectName: string;
   githubRepoName: string;
@@ -199,11 +211,7 @@ export interface WeddingConfig {
   venues: VenueDetail[];
   gallery: GalleryPhoto[];
   family: FamilyConfig;
-  music: {
-    title: string;
-    artist: string;
-    audioUrl: string | null;
-  };
+  music: MusicConfig;
   sharing: {
     websiteUrl: string;
     ogImage: string;

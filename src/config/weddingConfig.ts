@@ -542,9 +542,15 @@ export const weddingConfig: WeddingConfig = {
   },
 
   music: {
-    title: "Mangal Vadya (Shehnai & Indian Flute)",
-    artist: "Traditional Indian Wedding Instrumental",
-    audioUrl: null, // Plays rich Web Audio Indian classical flute/shehnai by default
+    trackName: "Shubh Aagman (Raga Mishra Mel Ki Malhar)",
+    artist: "Ustad Bismillah Khan",
+    album: "Shaadi Ki Shehnai – Volume 1 & 2",
+    raga: "Raga Mishra Mel Ki Malhar",
+    appleMusicUrl: "https://music.apple.com/in/song/shubh-aagman-raga-mishra-mel-ki-malhar/80201051",
+    audioPath: "music/shubh-aagman.mp3",
+    initialVolume: 0.35, // 35% volume
+    fadeInDuration: 2000, // 2-second smooth fade-in
+    tooltipText: "शुभ शहनाई — Wedding Music",
   },
 
   sharing: {
